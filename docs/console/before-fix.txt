@@ -1,0 +1,43 @@
+======================================================================
+星尘档案 · Console 报错记录（修复前）
+======================================================================
+抓取环境：Google Chrome 158.0.8127.38 / Windows 11
+页面地址：http://127.0.0.1:5500/index.html
+         （python -m http.server 5500，与 VS Code Live Server 等效）
+抓取时间：2026-12-14 12:26
+抓取方式：Chrome DevTools Protocol（Runtime.exceptionThrown /
+         Log.entryAdded / Network.responseReceived），内容原文照录、未改写
+======================================================================
+
+【报错 1】点击灯箱右下角「分享这张」按钮
+         条件：浏览器不支持 Web Share API（部分桌面浏览器、旧版内核）
+----------------------------------------------------------------------
+TypeError: navigator.share is not a function
+    at HTMLButtonElement.<anonymous> (http://127.0.0.1:5500/js/gallery.js:77:17)
+
+
+【报错 2】同样点击「分享这张」按钮
+         条件：支持 Web Share，但调用被拒绝（无用户手势 / 用户取消分享）
+----------------------------------------------------------------------
+Uncaught (in promise) NotAllowedError: Failed to execute 'share' on
+'Navigator': Must be handling a user gesture to perform a share request.
+    at HTMLButtonElement.<anonymous> (http://127.0.0.1:5500/js/gallery.js:77:17)
+    at <anonymous>:1:42
+
+
+【报错 3】上一版站点（浩瀚宇宙 · 玻璃星尘作品集）任意页面加载
+----------------------------------------------------------------------
+GET http://127.0.0.1:5501/favicon.ico 404 (File not found)
+（浏览器默认请求站点根目录的 favicon.ico，未提供图标时控制台必然报 404）
+
+
+======================================================================
+定位结论
+======================================================================
+1. 报错 1、2 同源：shareCurrentPhoto 里直接调用 navigator.share()，
+   既没有做能力检测，也没有处理返回的 Promise，属于典型的
+   「未捕获的异步拒绝」。
+2. 报错 3：页面 <head> 缺少 <link rel="icon">，也没有 favicon 文件。
+3. 三处问题都不影响页面其余功能，但会在控制台留下红色报错，
+   并且让「分享」这个功能在不支持的环境下彻底失效。
+======================================================================

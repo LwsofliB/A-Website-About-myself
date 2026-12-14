@@ -1,0 +1,14 @@
+# 操作系统与编辑器产生的文件
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 依赖与日志
+node_modules/
+*.log
+
+# 未压缩的原始照片与提交压缩包（保留在本地，不进入版本库）
+photos-original/
+*.zip

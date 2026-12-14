@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>黎维盛 · 个人主题网站 | 星尘档案</title>
+  <meta name="description" content="黎维盛（学号 2024103021110，24HCIP卓越网络工程师1班）的个人主题网站：网络工程专业，喜欢摄影、流行音乐与篮球。包含个人档案、成长时间线、摄影作品与联系方式。">
+  <meta name="author" content="黎维盛">
+  <meta name="keywords" content="黎维盛, 个人主题网站, 网络工程, 广东科技学院, 摄影, 作品集">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* 主题预置：在样式加载前决定深色／浅色，避免首屏闪烁。
+       默认使用深色（站点主视觉），若用户曾手动切换则沿用其选择。 */
+    (function () {
+      try {
+        var saved = localStorage.getItem('stardust-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        /* 隐私模式下无法读取 localStorage，回落为默认深色 */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ==================== 头部导航 ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="黎维盛的个人主题网站，返回首页">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span class="brand__text">黎维盛<span class="brand__en">LWS</span></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a class="site-nav__link" href="#home">首页</a>
+        <a class="site-nav__link" href="#profile">个人档案</a>
+        <a class="site-nav__link" href="#works">主题内容</a>
+        <a class="site-nav__link" href="#contact">联系反馈</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-label="切换到浅色模式" aria-pressed="false" title="切换深色／浅色模式">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button"
+                aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ==================== ① 首页 ==================== -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">广东科技学院 · 网络工程 · 24HCIP卓越网络工程师1班</p>
+
+          <h1 class="hero__title" id="heroTitle">
+            你好，我是<span class="hero__name">黎维盛</span>
+          </h1>
+
+          <p class="hero__meta">
+            <span class="hero__id">学号 2024103021110</span>
+            <span class="hero__loc">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s6.5-6.1 6.5-11a6.5 6.5 0 1 0-13 0c0 4.9 6.5 11 6.5 11Z"/>
+                <circle cx="12" cy="10" r="2.4"/>
+              </svg>
+              广东 · 东莞
+            </span>
+          </p>
+
+          <p class="hero__lead">用镜头收集城市的光，再用代码把这些光整理成网页。</p>
+
+          <p class="hero__desc">
+            我是网络工程专业的在读学生，喜欢摄影、流行音乐和篮球。
+            这个站点收录了我的个人档案、成长经历、摄影作品与联系方式，
+            它也是我第一份从空目录开始、完整手写完成的网页作品。
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#works">
+              看看我的作品
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/>
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact">联系我</a>
+          </div>
+
+          <ul class="hero__tags" aria-label="个人标签">
+            <li class="tag">摄影</li>
+            <li class="tag">流行钢琴</li>
+            <li class="tag">流行演唱</li>
+            <li class="tag">Python</li>
+            <li class="tag">篮球</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="orbit" aria-hidden="true">
+            <span class="orbit__ring orbit__ring--1"></span>
+            <span class="orbit__ring orbit__ring--2"></span>
+            <span class="orbit__ring orbit__ring--3"></span>
+            <span class="orbit__star orbit__star--1"></span>
+            <span class="orbit__star orbit__star--2"></span>
+          </div>
+
+          <figure class="hero__figure">
+            <img class="hero__photo" src="images/photos/photo-02.webp"
+                 alt="黄瓦重檐的中式古亭屋脊，层层筒瓦与远处城市楼群同框"
+                 width="1164" height="1600" fetchpriority="high" decoding="async">
+            <figcaption class="hero__caption">
+              <span class="hero__caption-title">古亭与城市</span>
+              <span class="hero__caption-date">2026.10.03 · 手机摄影</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <ul class="hero__stats">
+        <li class="stat">
+          <span class="stat__num">12</span>
+          <span class="stat__label">张摄影作品</span>
+        </li>
+        <li class="stat">
+          <span class="stat__num">5</span>
+          <span class="stat__label">项成果记录</span>
+        </li>
+        <li class="stat">
+          <span class="stat__num">6</span>
+          <span class="stat__label">个成长节点</span>
+        </li>
+        <li class="stat">
+          <span class="stat__num">4</span>
+          <span class="stat__label">个内容区块</span>
+        </li>
+      </ul>
+
+      <aside class="site-intro" aria-labelledby="siteIntroTitle">
+        <h2 class="site-intro__title" id="siteIntroTitle">关于本站</h2>
+        <p class="site-intro__text">
+          这是一个用原生 HTML、CSS、JavaScript 手写完成的单页站点：没有框架、没有模板、没有第三方素材，
+          12 张照片全部来自我的手机相册。它同时是《AI 编程》课程的期末大作业——
+          从空目录开始，先写规划，再让 AI 生成初稿，最后逐行审查与修改。
+        </p>
+        <ul class="site-intro__facts">
+          <li><strong>4</strong> 个内容区块</li>
+          <li><strong>0</strong> 个第三方依赖</li>
+          <li><strong>320px</strong> 起正常显示</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ==================== ② 个人档案 ==================== -->
+    <section class="section" id="profile" aria-labelledby="profileTitle">
+      <header class="section__head">
+        <p class="section__kicker">01 / Profile</p>
+        <h2 class="section__title" id="profileTitle">个人档案</h2>
+        <p class="section__desc">关于我是谁、我在学什么、我喜欢什么。</p>
+      </header>
+
+      <div class="profile__grid">
+        <article class="card card--bio">
+          <h3 class="card__title">个人简介</h3>
+          <div class="bio">
+            <p>
+              我是<strong>黎维盛</strong>，广东科技学院网络工程专业
+              <strong>24HCIP卓越网络工程师1班</strong>的在读学生，学号 <strong>2024103021110</strong>，
+              来自广东东莞。
+            </p>
+            <p>
+              我的日常大概由三件事组成：一是专业学习，从 C 语言、Python 到企业网络、无线网络与网络安全实验，
+              正在一点点补齐一名网络工程师需要的知识；二是摄影，还在学习构图与后期，
+              2026 年 10 月带着手机在昆明走了一整天，拍下了本站作品集里的 12 张照片；
+              三是音乐，流行钢琴和流行演唱是长期爱好，偏好流行抒情与摇滚。
+            </p>
+            <p>
+              这个网站是我第一次从空目录开始，用 HTML、CSS 和 JavaScript
+              把自己的信息、经历与作品整理成一个可以打开的页面。
+            </p>
+          </div>
+
+          <dl class="facts">
+            <div class="facts__row">
+              <dt>姓名</dt>
+              <dd>黎维盛</dd>
+            </div>
+            <div class="facts__row">
+              <dt>学号</dt>
+              <dd>2024103021110</dd>
+            </div>
+            <div class="facts__row">
+              <dt>班级</dt>
+              <dd>24HCIP卓越网络工程师1班</dd>
+            </div>
+            <div class="facts__row">
+              <dt>学校 · 专业</dt>
+              <dd>广东科技学院 · 网络工程</dd>
+            </div>
+            <div class="facts__row">
+              <dt>所在城市</dt>
+              <dd>广东 · 东莞</dd>
+            </div>
+            <div class="facts__row">
+              <dt>星座</dt>
+              <dd>狮子座</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="card card--skills">
+          <h3 class="card__title">技能与专长</h3>
+          <ul class="skills" aria-label="技能与自评掌握程度">
+            <li class="skill">
+              <div class="skill__head">
+                <span class="skill__name">摄影构图与手机后期</span>
+                <span class="skill__level">65%</span>
+              </div>
+              <div class="skill__bar" role="img" aria-label="摄影构图与手机后期，自评掌握程度 65%">
+                <span class="skill__fill" style="--level: 65%"></span>
+              </div>
+            </li>
+            <li class="skill">
+              <div class="skill__head">
+                <span class="skill__name">流行钢琴</span>
+                <span class="skill__level">60%</span>
+              </div>
+              <div class="skill__bar" role="img" aria-label="流行钢琴，自评掌握程度 60%">
+                <span class="skill__fill" style="--level: 60%"></span>
+              </div>
+            </li>
+            <li class="skill">
+              <div class="skill__head">
+                <span class="skill__name">流行演唱</span>
+                <span class="skill__level">55%</span>
+              </div>
+              <div class="skill__bar" role="img" aria-label="流行演唱，自评掌握程度 55%">
+                <span class="skill__fill" style="--level: 55%"></span>
+              </div>
+            </li>
+            <li class="skill">
+              <div class="skill__head">
+                <span class="skill__name">网络工程基础（企业网络 / 无线）</span>
+                <span class="skill__level">50%</span>
+              </div>
+              <div class="skill__bar" role="img" aria-label="网络工程基础，自评掌握程度 50%">
+                <span class="skill__fill" style="--level: 50%"></span>
+              </div>
+            </li>
+            <li class="skill">
+              <div class="skill__head">
+                <span class="skill__name">Python 编程</span>
+                <span class="skill__level">45%</span>
+              </div>
+              <div class="skill__bar" role="img" aria-label="Python 编程，自评掌握程度 45%">
+                <span class="skill__fill" style="--level: 45%"></span>
+              </div>
+            </li>
+            <li class="skill">
+              <div class="skill__head">
+                <span class="skill__name">HTML / CSS / JavaScript</span>
+                <span class="skill__level">40%</span>
+              </div>
+              <div class="skill__bar" role="img" aria-label="HTML、CSS 与 JavaScript，自评掌握程度 40%">
+                <span class="skill__fill" style="--level: 40%"></span>
+              </div>
+            </li>
+          </ul>
+          <p class="card__note">进度条为本人自评，用来呈现当前的学习程度，不代表专业认证等级。</p>
+
+          <h4 class="card__subtitle">我的专长</h4>
+          <ul class="pill-list">
+            <li class="pill">纪实随拍摄影</li>
+            <li class="pill">流行钢琴伴奏</li>
+            <li class="pill">流行演唱</li>
+          </ul>
+        </article>
+
+        <article class="card card--interests">
+          <h3 class="card__title">兴趣清单</h3>
+          <p class="card__note">按喜欢程度排序，越靠前越常出现。</p>
+          <ul class="interest-list">
+            <li class="interest">
+              <span class="interest__icon" aria-hidden="true">📷</span>
+              <span class="interest__text"><strong>摄影</strong>：偏爱城市漫游式的纪实随拍</span>
+            </li>
+            <li class="interest">
+              <span class="interest__icon" aria-hidden="true">🎹</span>
+              <span class="interest__text"><strong>音乐</strong>：流行钢琴、流行演唱，偏好抒情与摇滚</span>
+            </li>
+            <li class="interest">
+              <span class="interest__icon" aria-hidden="true">🏀</span>
+              <span class="interest__text"><strong>篮球</strong>：课余和同学打球，喜欢团队配合</span>
+            </li>
+            <li class="interest">
+              <span class="interest__icon" aria-hidden="true">🧭</span>
+              <span class="interest__text"><strong>旅行</strong>：走到陌生城市，用一天时间走完一条街</span>
+            </li>
+            <li class="interest">
+              <span class="interest__icon" aria-hidden="true">💻</span>
+              <span class="interest__text"><strong>折腾电脑</strong>：Python 小脚本、网页与网络实验</span>
+            </li>
+          </ul>
+          <ul class="tag-list" aria-label="兴趣标签">
+            <li class="tag">城市漫游</li>
+            <li class="tag">古建筑</li>
+            <li class="tag">美食记录</li>
+            <li class="tag">流行抒情</li>
+            <li class="tag">摇滚</li>
+            <li class="tag">篮球</li>
+            <li class="tag">音乐现场</li>
+            <li class="tag">旅行</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== ③ 主题内容展示 ==================== -->
+    <section class="section" id="works" aria-labelledby="worksTitle">
+      <header class="section__head">
+        <p class="section__kicker">02 / Works</p>
+        <h2 class="section__title" id="worksTitle">主题内容展示</h2>
+        <p class="section__desc">成果记录、成长时间线，以及 12 张来自手机相册的摄影作品。</p>
+      </header>
+
+      <h3 class="subhead"><span class="subhead__index">A</span>成果与内容</h3>
+      <ul class="achievements">
+        <li class="achievement">
+          <p class="achievement__type">网页作品</p>
+          <h4 class="achievement__title">个人主题网站「星尘档案」</h4>
+          <p class="achievement__desc">
+            从空目录开始手写完成的单页站点：四区块布局、深色／浅色主题、摄影灯箱与表单校验。
+            无框架、无模板，全部代码经人工审查。
+          </p>
+          <p class="achievement__meta"><time datetime="2026-12">2026.12</time> · 独立完成</p>
+        </li>
+        <li class="achievement">
+          <p class="achievement__type">摄影作品</p>
+          <h4 class="achievement__title">昆明城市漫游摄影集</h4>
+          <p class="achievement__desc">
+            2026 年 10 月 3 日一整天的城市漫游记录，共 12 张：纪念碑、古亭、老街牌坊、
+            讲武堂、唐堤与街边小吃。本站作品集即为其中精选。
+          </p>
+          <p class="achievement__meta"><time datetime="2026-10-03">2026.10.03</time> · 手机拍摄</p>
+        </li>
+        <li class="achievement">
+          <p class="achievement__type">课程实训</p>
+          <h4 class="achievement__title">《数据库原理及应用》课内实训</h4>
+          <p class="achievement__desc">
+            按实训指导书完成数据库设计、建表与查询练习，整理成实训报告归档。
+          </p>
+          <p class="achievement__meta">24HCIP卓越网络工程师本科1-2班 · 课内实训</p>
+        </li>
+        <li class="achievement">
+          <p class="achievement__type">课程实验</p>
+          <h4 class="achievement__title">《网络安全原理与应用》RSA 加解密实验</h4>
+          <p class="achievement__desc">
+            动手实现 RSA 密钥生成与加解密流程，理解公钥私钥、模运算与填充在真实协议中的作用。
+          </p>
+          <p class="achievement__meta"><time datetime="2026-10">2026.10</time> · 实验报告</p>
+        </li>
+        <li class="achievement">
+          <p class="achievement__type">专业课程</p>
+          <h4 class="achievement__title">HCIP 企业网络 / 无线课程实验</h4>
+          <p class="achievement__desc">
+            跟随 HCIP 卓越网络工程师班完成企业网络与无线网络系列课程实验，
+            涉及交换、路由、无线组网等内容。
+          </p>
+          <p class="achievement__meta"><time datetime="2026-09">2026.09</time>–<time datetime="2026-11">2026.11</time> · 课程实验</p>
+        </li>
+      </ul>
+
+      <h3 class="subhead"><span class="subhead__index">B</span>成长时间线</h3>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true"></div>
+          <time class="timeline__date" datetime="2024-09">2024.09</time>
+          <div class="timeline__body">
+            <h4 class="timeline__title">入学 · 网络工程</h4>
+            <p>考入广东科技学院网络工程专业，编入 24HCIP卓越网络工程师1班，开始系统接触网络方向。</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true"></div>
+          <time class="timeline__date" datetime="2025-09">2025 学年</time>
+          <div class="timeline__body">
+            <h4 class="timeline__title">打基础 · C 语言与 Python</h4>
+            <p>从 C 语言开始补编程基础，随后自学 Python；同时开始用手机认真练习摄影构图。</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true"></div>
+          <time class="timeline__date" datetime="2026-09">2026.09</time>
+          <div class="timeline__body">
+            <h4 class="timeline__title">进入 HCIP 企业网络与无线课程</h4>
+            <p>按课程进度完成企业网络、无线网络的系列实验，第一次把课堂知识落到真实拓扑上。</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true"></div>
+          <time class="timeline__date" datetime="2026-10-03">2026.10.03</time>
+          <div class="timeline__body">
+            <h4 class="timeline__title">昆明一日 · 12 张照片</h4>
+            <p>用一天时间走完昆明老城，从上午的古亭到傍晚的纪念碑，拍下本站作品集的全部素材。</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true"></div>
+          <time class="timeline__date" datetime="2026-10">2026.10</time>
+          <div class="timeline__body">
+            <h4 class="timeline__title">网络安全实验 · RSA</h4>
+            <p>完成 RSA 加解密实验，弄懂了公钥、私钥与模运算之间的关系。</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true"></div>
+          <time class="timeline__date" datetime="2026-12">2026.12</time>
+          <div class="timeline__body">
+            <h4 class="timeline__title">《AI 编程》大作业 · 本站上线</h4>
+            <p>在 AI 编程工具辅助下，从空目录完成规划、生成、审查、调试与版本管理，做出这个站点。</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="subhead"><span class="subhead__index">C</span>摄影作品集</h3>
+      <p class="gallery__lead">
+        全部为本人 2026 年 10 月 3 日在昆明拍摄，使用手机（REDMI K90）。
+        点击任意照片可查看大图，支持方向键切换与滚轮缩放。
+      </p>
+
+      <div class="filters" role="group" aria-label="按类别筛选作品">
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span class="filter__count">12</span></button>
+        <button class="filter" type="button" data-filter="heritage" aria-pressed="false">古建 <span class="filter__count">4</span></button>
+        <button class="filter" type="button" data-filter="street" aria-pressed="false">街景 <span class="filter__count">5</span></button>
+        <button class="filter" type="button" data-filter="museum" aria-pressed="false">展馆 <span class="filter__count">2</span></button>
+        <button class="filter" type="button" data-filter="food" aria-pressed="false">美食 <span class="filter__count">1</span></button>
+      </div>
+
+      <ul class="photo-grid" id="photoGrid">
+        <li class="photo" data-category="street">
+          <button class="photo__button" type="button" aria-label="查看大图：人民英雄纪念碑">
+            <img src="images/photos/photo-01.webp"
+                 alt="广场上高耸的人民英雄纪念碑，金色碑身刻着「人民英雄永垂不朽」，前景是石狮与罗马柱"
+                 width="963" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">人民英雄纪念碑</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="heritage">
+          <button class="photo__button" type="button" aria-label="查看大图：古亭黄瓦">
+            <img src="images/photos/photo-02.webp"
+                 alt="黄瓦重檐的中式古亭屋脊，层层筒瓦与远处城市楼群同框"
+                 width="1164" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">古亭黄瓦</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="heritage">
+          <button class="photo__button" type="button" aria-label="查看大图：莲华禅院山门">
+            <img src="images/photos/photo-03.webp"
+                 alt="红柱彩绘的莲华禅院山门，门楣上悬着「莲华禅院」红底金匾，两侧是黑底金字的楹联，游客正走进院门"
+                 width="1114" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">莲华禅院山门</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="heritage">
+          <button class="photo__button" type="button" aria-label="查看大图：老店牌匾">
+            <img src="images/photos/photo-04.webp"
+                 alt="老店门楣上黑底金字的木质牌匾，旁边是青瓦屋檐与雕花木构"
+                 width="1600" height="887" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">老店牌匾</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="street">
+          <button class="photo__button" type="button" aria-label="查看大图：公园小火车">
+            <img src="images/photos/photo-05.webp"
+                 alt="林荫道旁缓缓驶过的彩色观光小火车，车厢上画着卡通图案，两旁是高大的树木"
+                 width="1004" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">公园小火车</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="street">
+          <button class="photo__button" type="button" aria-label="查看大图：街角酒吧招牌">
+            <img src="images/photos/photo-06.webp"
+                 alt="街头酒吧「Qbar 白熊啤酒」的霓虹招牌，下方是摆满酒瓶的货架"
+                 width="1297" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">街角酒吧招牌</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="street">
+          <button class="photo__button" type="button" aria-label="查看大图：夜市长街">
+            <img src="images/photos/photo-07.webp"
+                 alt="夜市街道上成串的「昆明台北街」红灯笼与彩灯拱门，行人穿行其间"
+                 width="1600" height="968" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">夜市长街</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="food">
+          <button class="photo__button" type="button" aria-label="查看大图：街边小吃">
+            <img src="images/photos/photo-08.webp"
+                 alt="一份摆盘丰富的云南风味小吃，碗里配有肉片、蔬菜与米线"
+                 width="1200" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">街边小吃</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="street">
+          <button class="photo__button" type="button" aria-label="查看大图：钟楼与红叶">
+            <img src="images/photos/photo-09.webp"
+                 alt="红色藤蔓缠绕的白色钟楼，仰拍视角，天空明亮"
+                 width="1200" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">钟楼与红叶</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="museum">
+          <button class="photo__button" type="button" aria-label="查看大图：云南陆军讲武堂">
+            <img src="images/photos/photo-10.webp"
+                 alt="明黄色的云南陆军讲武堂历史博物馆主楼，门前是铁艺大门与参观的游客"
+                 width="1004" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">云南陆军讲武堂</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="heritage">
+          <button class="photo__button" type="button" aria-label="查看大图：唐堤石碑">
+            <img src="images/photos/photo-11.webp"
+                 alt="刻着「唐堤」二字的石碑立在荷塘边，头顶是交错的树枝"
+                 width="1118" height="1600" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">唐堤石碑</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+        <li class="photo" data-category="museum">
+          <button class="photo__button" type="button" aria-label="查看大图：云南革命军事馆">
+            <img src="images/photos/photo-12.webp"
+                 alt="云南革命军事馆的灰色柱廊立面，楼顶装饰着红星与红旗"
+                 width="1600" height="1026" loading="lazy" decoding="async">
+          </button>
+          <div class="photo__cap">
+            <span class="photo__title">云南革命军事馆</span>
+            <time class="photo__date" datetime="2026-10-03">2026.10.03</time>
+          </div>
+        </li>
+      </ul>
+
+      <p class="gallery__empty" id="galleryEmpty" hidden>该分类下暂时没有作品，换个分类看看。</p>
+    </section>
+
+    <!-- ==================== ④ 联系反馈 ==================== -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <header class="section__head">
+        <p class="section__kicker">03 / Contact</p>
+        <h2 class="section__title" id="contactTitle">联系反馈</h2>
+        <p class="section__desc">想聊聊摄影、音乐或者网络技术？欢迎给我留言。</p>
+      </header>
+
+      <div class="contact__grid">
+        <article class="card card--form">
+          <h3 class="card__title">给我留言</h3>
+
+          <form class="form" id="contactForm" novalidate>
+            <div class="field">
+              <label class="field__label" for="visitorName">你的称呼 <span class="field__req" aria-hidden="true">*</span></label>
+              <input class="field__input" id="visitorName" name="name" type="text"
+                     autocomplete="name" placeholder="例如：张三" required
+                     minlength="2" maxlength="20" aria-describedby="nameError">
+              <p class="field__error" id="nameError" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="visitorEmail">你的邮箱 <span class="field__req" aria-hidden="true">*</span></label>
+              <input class="field__input" id="visitorEmail" name="email" type="email"
+                     autocomplete="email" placeholder="name@example.com" required
+                     aria-describedby="emailError">
+              <p class="field__error" id="emailError" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="visitorTopic">留言主题</label>
+              <select class="field__input" id="visitorTopic" name="topic" aria-describedby="topicError">
+                <option value="交流">交流 · 摄影 / 音乐</option>
+                <option value="技术">技术 · 网络 / 编程</option>
+                <option value="反馈">反馈 · 关于本站</option>
+                <option value="其他">其他</option>
+              </select>
+              <p class="field__error" id="topicError" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="visitorMessage">
+                留言内容 <span class="field__req" aria-hidden="true">*</span>
+                <span class="field__counter" id="messageCounter">0 / 300</span>
+              </label>
+              <textarea class="field__input field__input--textarea" id="visitorMessage" name="message"
+                        rows="5" placeholder="想说的话，至少 10 个字～" required
+                        minlength="10" maxlength="300" aria-describedby="messageError"></textarea>
+              <p class="field__error" id="messageError" role="alert"></p>
+            </div>
+
+            <div class="field field--checkbox">
+              <input class="field__checkbox" id="visitorAgree" name="agree" type="checkbox" required aria-describedby="agreeError">
+              <label class="field__checklabel" for="visitorAgree">
+                我同意本站仅将以上信息用于这次留言沟通，不会公开或转交他人。
+              </label>
+              <p class="field__error" id="agreeError" role="alert"></p>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary btn--submit" type="submit">发送留言</button>
+              <button class="btn btn--ghost" type="reset" id="formReset">清空</button>
+            </div>
+
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form__note">
+              本站是纯静态页面，表单不会上传任何数据；提交后会生成一封邮件草稿，
+              由你确认后再通过邮件客户端发送。
+            </p>
+          </form>
+        </article>
+
+        <aside class="card card--contact" aria-labelledby="contactInfoTitle">
+          <h3 class="card__title" id="contactInfoTitle">联系方式</h3>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="m4 7 8 6 8-6"/></svg>
+              </span>
+              <span class="contact-item__body">
+                <span class="contact-item__label">邮箱</span>
+                <a class="contact-item__value" href="mailto:3032183381@qq.com">3032183381@qq.com</a>
+              </span>
+              <button class="copy-btn" type="button" data-copy="3032183381@qq.com" aria-label="复制邮箱地址">复制</button>
+            </li>
+            <li class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
+              </span>
+              <span class="contact-item__body">
+                <span class="contact-item__label">电话</span>
+                <a class="contact-item__value" href="tel:+8615112762890">151 1276 2890</a>
+              </span>
+            </li>
+            <li class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><circle cx="9" cy="11.5" r="1"/><circle cx="12.5" cy="11.5" r="1"/><circle cx="16" cy="11.5" r="1"/></svg>
+              </span>
+              <span class="contact-item__body">
+                <span class="contact-item__label">QQ</span>
+                <a class="contact-item__value" href="https://wpa.qq.com/msgrd?v=3&amp;uin=3032183381&amp;site=qq&amp;menu=yes"
+                   target="_blank" rel="noopener noreferrer">3032183381</a>
+              </span>
+            </li>
+            <li class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s6.5-6.1 6.5-11a6.5 6.5 0 1 0-13 0c0 4.9 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              </span>
+              <span class="contact-item__body">
+                <span class="contact-item__label">位置</span>
+                <span class="contact-item__value">广东 · 东莞</span>
+              </span>
+            </li>
+          </ul>
+
+          <div class="availability">
+            <p class="availability__title">回复时间</p>
+            <p class="availability__text">邮件通常在 24 小时内回复；QQ 消息看到就回，晚上更快。</p>
+          </div>
+
+          <div class="social">
+            <p class="social__title">社交入口</p>
+            <p class="social__text">
+              目前没有公开的社交账号，QQ、邮箱与电话就是我最常用的联系方式。
+            </p>
+            <a class="btn btn--ghost btn--small" href="https://wpa.qq.com/msgrd?v=3&amp;uin=3032183381&amp;site=qq&amp;menu=yes"
+               target="_blank" rel="noopener noreferrer">QQ 联系我</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span>黎维盛 · 星尘档案</span>
+      </div>
+      <p class="footer__copy">
+        © 2026 黎维盛 · 学号 2024103021110 · 24HCIP卓越网络工程师1班
+      </p>
+      <p class="footer__note">
+        本站为《AI 编程》课程大作业，由本人独立完成，AI 工具用于辅助生成与调试，全部内容经人工审查修改。
+        第三方素材：无（照片本人拍摄、图标手写 SVG、字体为系统字体）。
+      </p>
+      <p class="footer__update">最近更新：<time datetime="2026-12-14">2026 年 12 月 14 日</time></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+  </button>
+
+  <!-- ==================== 作品灯箱 ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品大图查看" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+
+    <figure class="lightbox__figure">
+      <div class="lightbox__frame">
+        <img class="lightbox__image" id="lightboxImage" alt="">
+      </div>
+      <figcaption class="lightbox__caption">
+        <span class="lightbox__title" id="lightboxTitle"></span>
+        <span class="lightbox__meta" id="lightboxMeta"></span>
+        <button class="lightbox__share" id="lightboxShare" type="button">分享这张</button>
+      </figcaption>
+      <span class="lightbox__zoom" id="lightboxZoom" aria-hidden="true">100%</span>
+    </figure>
+
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭大图">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="上一张作品">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="下一张作品">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <p class="lightbox__hint">← → 切换 · 滚轮缩放 · Esc 关闭</p>
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/form.js" defer></script>
+</body>
+</html>
